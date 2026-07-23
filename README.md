@@ -2,6 +2,10 @@
 
 A simple Simon Says Game built using HTML, CSS, and JavaScript.
 
+## 🌐 Live Demo
+
+https://simmon-say-game.vercel.app
+
 ## About the Project
 
 Simon Says is a memory-based game where players must repeat the sequence of colors shown by the game. Each level adds a new color to the sequence, making the game more challenging.
