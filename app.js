@@ -1,90 +1,111 @@
-let gameSeq = [];       //  --1--
+let gameSeq = [];
 let userSeq = [];
 
-let btns = ["yellow", "red", "purple", "green"];     //--4--
-let started = false;   // abhi game start nahi hua
+let btns = ["yellow", "red", "purple", "green"];
+
+let started = false;
 let level = 0;
 
 let h2 = document.querySelector("h2");
 
-document.addEventListener("keypress", function(){          // --2--
-  if(started == false){     // abhi game start nahi hua
-    console.log("game is started");  // hum game ko start kardenge
-    started = true;    // game start hogaya ek bar hi start ho sakta hain
+// Keyboard se game start
+document.addEventListener("keypress", function () {
+  if (started == false) {
+    console.log("game is started");
+
+    started = true;
 
     levelUp();
   }
 });
 
-function gameFlash(btn){          //--5--
-btn.classList.add("flash");
-setTimeout(function(){
-  btn.classList.remove("flash");
-}, 250);
+function gameFlash(btn) {
+  btn.classList.add("flash");
+
+  setTimeout(function () {
+    btn.classList.remove("flash");
+  }, 250);
 }
 
-function userFlash(btn){
-btn.classList.add("userflash");
-setTimeout(function(){
-  btn.classList.remove("userflash");
-}, 250);
+function userFlash(btn) {
+  btn.classList.add("userflash");
+
+  setTimeout(function () {
+    btn.classList.remove("userflash");
+  }, 250);
 }
 
-function levelUp(){    //--3--
+function levelUp() {
   userSeq = [];
-  level++;
-  h2.innerText = `level ${level}`;
 
-let randIdx = Math.floor(Math.random() * 4);   
-let randColor = btns[randIdx];
-let randBtn = document.querySelector(`.${randColor}`);
-gameSeq.push(randColor);
-console.log(gameSeq);
-gameFlash(randBtn);
+  level++;
+
+  h2.innerText = `Level ${level}`;
+
+  let randIdx = Math.floor(Math.random() * 4);
+
+  let randColor = btns[randIdx];
+
+  let randBtn = document.querySelector(`.${randColor}`);
+
+  gameSeq.push(randColor);
+
+  console.log(gameSeq);
+
+  gameFlash(randBtn);
 }
 
-function checkAns(idx){       //--8-- 
-
-  if(userSeq[idx] === gameSeq[idx]){
-
-   if (userSeq.length == gameSeq.length){
+function checkAns(idx) {
+  if (userSeq[idx] === gameSeq[idx]) {
+    if (userSeq.length == gameSeq.length) {
       setTimeout(levelUp, 1000);
- }
-  }else{
-    h2.innerHTML = `Game Over! Your score was <b>${level}</b> <br> Press any key to start`;
+    }
+  } else {
+    h2.innerHTML = `Game Over! Your score was <b>${level}</b> <br> Tap any button to start`;
+
     document.querySelector("body").style.backgroundColor = "red";
-    setTimeout(function(){
-    document.querySelector("body").style.backgroundColor = "white";
+
+    setTimeout(function () {
+      document.querySelector("body").style.backgroundColor = "white";
     }, 150);
+
     reset();
   }
 }
 
-function btnPress(){           //--6--
-  let btn = this;        // this = jis button pe click hua
-  userFlash(btn);        // user flash effect
+function btnPress() {
+  let btn = this;
 
+  // Phone par first tap se game start hoga
+  if (started == false) {
+    started = true;
 
-userColor = btn.getAttribute("id");    // id attribute se color string milta (like "red")
+    levelUp();
 
-userSeq.push(userColor);    // user sequence me add karo
+    return;
+  }
 
-checkAns(userSeq.length-1);  //// check karo last diya hua answer sahi hai ya nahi
+  userFlash(btn);
 
+  let userColor = btn.getAttribute("id");
 
+  userSeq.push(userColor);
+
+  checkAns(userSeq.length - 1);
 }
 
-let allBtns = document.querySelectorAll(".btn");       //--7--
-for(btn of allBtns){
+let allBtns = document.querySelectorAll(".btn");
+
+for (let btn of allBtns) {
   btn.addEventListener("click", btnPress);
 }
 
-function reset(){     //--9--
+function reset() {
   started = false;
+
   gameSeq = [];
+
   userSeq = [];
+
   level = 0;
 }
-
-
-
